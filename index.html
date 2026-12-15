@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>保單計劃書生成器</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="app-bar">
+  <div class="brand">
+    <div class="brand-mark">AIA</div>
+    <div>
+      <h1>保單計劃書生成器</h1>
+      <p>自動填充 · 即時預覽 · 一鍵高亮 · 匯出 PDF</p>
+    </div>
+  </div>
+  <div class="bar-actions">
+    <div class="hl-switch" role="group" aria-label="高亮模式">
+      <button class="hl-btn" data-hlmode="edit" title="黃色：需要填寫或編輯的欄位">編輯欄位</button>
+      <button class="hl-btn" data-hlmode="key" title="綠色：客戶最關注的數字">關鍵數字</button>
+      <button class="hl-btn" data-hlmode="warn" title="紅色：風險、條款與免責">風險提示</button>
+      <button class="hl-btn ghost" id="clearHl">清除</button>
+    </div>
+    <button class="btn" id="btnHtml">匯出 HTML</button>
+    <button class="btn primary" id="btnPdf">匯出 PDF</button>
+  </div>
+</header>
+
+<div class="app-body">
+
+  <aside class="panel">
+    <section class="block">
+      <h2>計劃</h2>
+      <label class="field">
+        <span>計劃類型</span>
+        <select id="planType">
+          <option value="single">環宇盈活 · 整付保費</option>
+          <option value="annual">財富盈活 · 5 年年繳</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>文件版本</span>
+        <select id="docVersion">
+          <option value="full">完整版（29 頁結構）</option>
+          <option value="edited">編輯版（14 頁結構）</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="block">
+      <h2>受保人</h2>
+      <label class="field"><span>姓名</span><input id="f-insured" type="text" /></label>
+      <div class="row2">
+        <label class="field"><span>年齡</span><input id="f-age" type="text" /></label>
+        <label class="field"><span>性別</span>
+          <select id="f-sex">
+            <option value="男">男</option>
+            <option value="女">女</option>
+          </select>
+        </label>
+      </div>
+      <label class="field"><span>保單貨幣</span><input id="f-currency" type="text" /></label>
+    </section>
+
+    <section class="block">
+      <h2>計劃數字</h2>
+      <label class="field"><span>計劃名稱</span><input id="f-planName" type="text" /></label>
+      <div class="row2">
+        <label class="field"><span>基本金額</span><input id="f-basic" type="text" /></label>
+        <label class="field"><span>身故保額</span><input id="f-assured" type="text" /></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>年繳 / 整付保費</span><input id="f-premium" type="text" /></label>
+        <label class="field"><span>繳費年期</span><input id="f-term" type="text" /></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>總保費</span><input id="f-total" type="text" /></label>
+        <label class="field"><span>首 12 個月意外身故</span><input id="f-accident" type="text" /></label>
+      </div>
+      <p class="hint" id="dataHint"></p>
+    </section>
+
+    <section class="block">
+      <h2>頁面</h2>
+      <div id="pageList" class="page-list"></div>
+      <div class="btn-row">
+        <button class="btn small" id="btnAddPage">新增頁面</button>
+        <button class="btn small" id="btnRemovePage">移除頁面</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn small" id="btnReset">重設為預設</button>
+        <button class="btn small" id="btnSample">載入範例</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>高亮</h2>
+      <p class="hint">
+        點擊預覽中的任意文字即可套用目前所選的高亮顏色。
+        再按「清除」可移除全部標記。
+      </p>
+      <label class="field"><span>點擊高亮顏色</span>
+        <select id="clickColor">
+          <option value="edit">黃色（編輯欄位）</option>
+          <option value="key">綠色（關鍵數字）</option>
+          <option value="warn">紅色（風險提示）</option>
+        </select>
+      </label>
+    </section>
+  </aside>
+
+  <main class="preview" id="preview">
+    <div class="preview-toolbar">
+      <span class="pz" id="pageCounter">0 / 0</span>
+      <div class="pz-btns">
+        <button class="btn tiny" id="prevPage">上一頁</button>
+        <button class="btn tiny" id="nextPage">下一頁</button>
+      </div>
+      <span class="spacer"></span>
+      <span class="zoom">
+        <button class="btn tiny" id="zoomOut">−</button>
+        <span id="zoomLabel">100%</span>
+        <button class="btn tiny" id="zoomIn">+</button>
+      </span>
+    </div>
+    <div class="pages" id="pages"></div>
+  </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/plan-summary.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
